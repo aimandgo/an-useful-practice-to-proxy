@@ -1,0 +1,150 @@
+# Clash Verge Rev client config template
+# Replace all <PLACEHOLDER> values with your actual server details
+
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: :9090
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+  fallback:
+    - 8.8.8.8
+    - 1.0.0.1
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+
+sniffer:
+  enable: true
+  sniffing:
+    - tls
+    - http
+  force-domain: []
+  skip-domain: []
+  port-whitelist:
+    - 443
+
+proxies:
+  - name: my-proxy
+    type: ss
+    server: <ENTRY_IP>
+    port: 20080
+    cipher: 2022-blake3-aes-256-gcm
+    password: <SS_PASSWORD_CLIENT_TO_ENTRY>
+
+proxy-groups:
+  - name: Proxies
+    type: select
+    proxies:
+      - my-proxy
+
+  - name: AI
+    type: select
+    proxies:
+      - my-proxy
+      - DIRECT
+
+  - name: Streaming
+    type: select
+    proxies:
+      - my-proxy
+      - DIRECT
+
+  - name: Google
+    type: select
+    proxies:
+      - my-proxy
+      - DIRECT
+
+  - name: Microsoft
+    type: select
+    proxies:
+      - my-proxy
+      - DIRECT
+
+  - name: Apple
+    type: select
+    proxies:
+      - my-proxy
+      - DIRECT
+
+  - name: Telegram
+    type: select
+    proxies:
+      - my-proxy
+      - DIRECT
+
+  - name: Final
+    type: select
+    proxies:
+      - my-proxy
+      - DIRECT
+
+rules:
+  # --- AI Services ---
+  - DOMAIN-SUFFIX,openai.com,AI
+  - DOMAIN-SUFFIX,chatgpt.com,AI
+  - DOMAIN-SUFFIX,oaistatic.com,AI
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI
+  - DOMAIN-SUFFIX,anthropic.com,AI
+  - DOMAIN-SUFFIX,claude.ai,AI
+  - DOMAIN-KEYWORD,openai,AI
+
+  # --- Streaming ---
+  - DOMAIN-SUFFIX,netflix.com,Streaming
+  - DOMAIN-SUFFIX,netflix.net,Streaming
+  - DOMAIN-SUFFIX,nflxvideo.net,Streaming
+  - DOMAIN-SUFFIX,nflxso.net,Streaming
+  - DOMAIN-SUFFIX,nflximg.net,Streaming
+  - DOMAIN-SUFFIX,youtube.com,Streaming
+  - DOMAIN-SUFFIX,googlevideo.com,Streaming
+  - DOMAIN-SUFFIX,ytimg.com,Streaming
+
+  # --- Google ---
+  - DOMAIN-SUFFIX,google.com,Google
+  - DOMAIN-SUFFIX,googleapis.com,Google
+  - DOMAIN-SUFFIX,gstatic.com,Google
+  - DOMAIN-SUFFIX,google.com.hk,Google
+  - DOMAIN-SUFFIX,googleusercontent.com,Google
+
+  # --- Telegram ---
+  - DOMAIN-SUFFIX,telegram.org,Telegram
+  - DOMAIN-SUFFIX,t.me,Telegram
+  - IP-CIDR,91.108.4.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.8.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.12.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.16.0/22,Telegram,no-resolve
+  - IP-CIDR,91.108.56.0/22,Telegram,no-resolve
+  - IP-CIDR,149.154.160.0/20,Telegram,no-resolve
+
+  # --- Microsoft ---
+  - DOMAIN-SUFFIX,microsoft.com,Microsoft
+  - DOMAIN-SUFFIX,microsoftonline.com,Microsoft
+  - DOMAIN-SUFFIX,office.com,Microsoft
+  - DOMAIN-SUFFIX,office365.com,Microsoft
+  - DOMAIN-SUFFIX,live.com,Microsoft
+
+  # --- Apple ---
+  - DOMAIN-SUFFIX,apple.com,Apple
+  - DOMAIN-SUFFIX,icloud.com,Apple
+  - DOMAIN-SUFFIX,icloud-content.com,Apple
+  - DOMAIN-SUFFIX,mzstatic.com,Apple
+
+  # --- GitHub ---
+  - DOMAIN-SUFFIX,github.com,Proxies
+  - DOMAIN-SUFFIX,githubusercontent.com,Proxies
+  - DOMAIN-SUFFIX,github.io,Proxies
+
+  # --- Direct (China) ---
+  - GEOIP,CN,DIRECT
+
+  # --- Fallback ---
+  - MATCH,Final

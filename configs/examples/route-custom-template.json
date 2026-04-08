@@ -1,0 +1,11 @@
+{
+  "_description": "Template: replace with your own domains and target outbound",
+  "domain_suffix": [
+    "example.com",
+    "example.net"
+  ],
+  "domain_keyword": [
+    "example"
+  ],
+  "outbound": "<YOUR_EXIT_TAG>"
+}

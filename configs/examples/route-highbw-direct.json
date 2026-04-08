@@ -1,0 +1,13 @@
+{
+  "_description": "Route high-bandwidth services directly through the routing hub's own IP to avoid bandwidth-limited exit nodes",
+  "domain_suffix": [
+    "dropbox.com",
+    "dropboxapi.com",
+    "dropboxstatic.com",
+    "dropboxusercontent.com",
+    "1drv.ms",
+    "onedrive.live.com",
+    "sharepoint.com"
+  ],
+  "outbound": "direct"
+}

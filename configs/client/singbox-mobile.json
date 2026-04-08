@@ -1,0 +1,121 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "google",
+        "address": "tls://8.8.8.8",
+        "detour": "Proxies"
+      },
+      {
+        "tag": "local",
+        "address": "https://223.5.5.5/dns-query",
+        "detour": "direct"
+      },
+      {
+        "tag": "fakeip",
+        "address": "fakeip"
+      }
+    ],
+    "rules": [
+      { "outbound": "any", "server": "local" },
+      { "query_type": ["A", "AAAA"], "server": "fakeip" }
+    ],
+    "final": "google",
+    "fakeip": {
+      "enabled": true,
+      "inet4_range": "198.18.0.0/15"
+    },
+    "independent_cache": true
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "inet4_address": "172.19.0.1/30",
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "system",
+      "sniff": true,
+      "sniff_override_destination": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "shadowsocks",
+      "tag": "my-proxy",
+      "server": "<ENTRY_IP>",
+      "server_port": 20080,
+      "method": "2022-blake3-aes-256-gcm",
+      "password": "<SS_PASSWORD_CLIENT_TO_ENTRY>"
+    },
+    {
+      "type": "selector",
+      "tag": "Proxies",
+      "outbounds": ["my-proxy", "direct"],
+      "default": "my-proxy"
+    },
+    {
+      "type": "selector",
+      "tag": "AI",
+      "outbounds": ["my-proxy", "direct"],
+      "default": "my-proxy"
+    },
+    {
+      "type": "selector",
+      "tag": "Streaming",
+      "outbounds": ["my-proxy", "direct"],
+      "default": "my-proxy"
+    },
+    {
+      "type": "selector",
+      "tag": "Final",
+      "outbounds": ["my-proxy", "direct"],
+      "default": "my-proxy"
+    },
+    { "type": "direct", "tag": "direct" },
+    { "type": "block", "tag": "block" },
+    { "type": "dns", "tag": "dns-out" }
+  ],
+  "route": {
+    "rules": [
+      { "protocol": "dns", "outbound": "dns-out" },
+      {
+        "domain_suffix": ["openai.com", "chatgpt.com", "anthropic.com", "claude.ai"],
+        "domain_keyword": ["openai"],
+        "outbound": "AI"
+      },
+      {
+        "domain_suffix": ["netflix.com", "nflxvideo.net", "youtube.com", "googlevideo.com"],
+        "outbound": "Streaming"
+      },
+      {
+        "domain_suffix": ["google.com", "googleapis.com", "gstatic.com"],
+        "outbound": "Proxies"
+      },
+      {
+        "domain_suffix": ["github.com", "githubusercontent.com"],
+        "outbound": "Proxies"
+      },
+      {
+        "ip_cidr": ["91.108.4.0/22", "91.108.8.0/22", "91.108.12.0/22", "91.108.16.0/22", "91.108.56.0/22", "149.154.160.0/20"],
+        "outbound": "Proxies"
+      },
+      {
+        "geoip": ["cn"],
+        "outbound": "direct"
+      }
+    ],
+    "final": "Final",
+    "auto_detect_interface": true
+  },
+  "experimental": {
+    "clash_api": {
+      "external_controller": "127.0.0.1:9090",
+      "store_selected": true
+    }
+  }
+}

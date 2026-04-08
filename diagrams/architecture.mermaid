@@ -1,0 +1,29 @@
+graph TD
+    Client["Client<br/>(Clash Verge / sing-box)"]
+    Entry["Entry Node<br/>sing-box relay<br/>(Region A)"]
+    Hub["Routing Hub<br/>sing-box router<br/>(Region B)"]
+    ExitJP["Exit JP<br/>(Japan)"]
+    ExitHK["Exit HK<br/>(Hong Kong)"]
+    ExitUS["Exit US<br/>(United States)"]
+    Direct["Direct<br/>(Hub native)"]
+    Internet["Internet"]
+
+    Client -->|"SS2022 encrypted"| Entry
+    Entry -->|"SS2022 encrypted"| Hub
+    Hub -->|"SOCKS5"| ExitJP
+    Hub -->|"SOCKS5"| ExitHK
+    Hub -->|"SOCKS5"| ExitUS
+    Hub -->|"direct"| Direct
+
+    ExitJP --> Internet
+    ExitHK --> Internet
+    ExitUS --> Internet
+    Direct --> Internet
+
+    style Client fill:#4a9eff,color:#fff
+    style Entry fill:#ff9f43,color:#fff
+    style Hub fill:#ee5a24,color:#fff
+    style ExitJP fill:#a29bfe,color:#fff
+    style ExitHK fill:#a29bfe,color:#fff
+    style ExitUS fill:#a29bfe,color:#fff
+    style Direct fill:#2ecc71,color:#fff

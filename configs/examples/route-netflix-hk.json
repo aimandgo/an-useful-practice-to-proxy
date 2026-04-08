@@ -1,0 +1,13 @@
+{
+  "_description": "Route Netflix traffic through Hong Kong exit for HK region content and Chinese subtitles",
+  "domain_suffix": [
+    "netflix.com",
+    "netflix.net",
+    "nflxvideo.net",
+    "nflxso.net",
+    "nflximg.net",
+    "nflximg.com",
+    "nflxext.com"
+  ],
+  "outbound": "exit-hk"
+}

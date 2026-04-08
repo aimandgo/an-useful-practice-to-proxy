@@ -1,0 +1,22 @@
+{
+  "_description": "Route OpenAI/ChatGPT and other AI services through US exit",
+  "domain_suffix": [
+    "openai.com",
+    "chatgpt.com",
+    "oaistatic.com",
+    "oaiusercontent.com",
+    "anthropic.com",
+    "claude.ai",
+    "huggingface.co",
+    "cohere.ai",
+    "midjourney.com"
+  ],
+  "domain": [
+    "chat.openai.com.cdn.cloudflare.net",
+    "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net"
+  ],
+  "domain_keyword": [
+    "openai"
+  ],
+  "outbound": "exit-us"
+}

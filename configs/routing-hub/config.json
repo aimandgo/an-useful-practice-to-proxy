@@ -1,0 +1,99 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "inbounds": [
+    {
+      "type": "shadowsocks",
+      "tag": "ss-in",
+      "listen": "::",
+      "listen_port": 21080,
+      "method": "2022-blake3-aes-256-gcm",
+      "password": "<SS_PASSWORD_ENTRY_TO_HUB>"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "socks",
+      "tag": "exit-jp",
+      "server": "<EXIT_JP_IP>",
+      "server_port": 7778,
+      "username": "<EXIT_JP_USER>",
+      "password": "<EXIT_JP_PASS>",
+      "version": "5"
+    },
+    {
+      "type": "socks",
+      "tag": "exit-hk",
+      "server": "<EXIT_HK_IP>",
+      "server_port": 8951,
+      "username": "<EXIT_HK_USER>",
+      "password": "<EXIT_HK_PASS>",
+      "version": "5"
+    },
+    {
+      "type": "socks",
+      "tag": "exit-us",
+      "server": "<EXIT_US_IP>",
+      "server_port": 7778,
+      "username": "<EXIT_US_USER>",
+      "password": "<EXIT_US_PASS>",
+      "version": "5"
+    },
+    {
+      "type": "urltest",
+      "tag": "auto-fallback",
+      "outbounds": ["exit-jp", "exit-hk", "exit-us"],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "15m"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "_comment": "High-bandwidth services: route direct through hub's own IP",
+        "domain_suffix": [
+          "dropbox.com",
+          "dropboxapi.com",
+          "dropboxstatic.com",
+          "dropboxusercontent.com"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "_comment": "AI services: route through US exit",
+        "domain_suffix": [
+          "openai.com",
+          "chatgpt.com",
+          "oaistatic.com",
+          "oaiusercontent.com",
+          "anthropic.com",
+          "claude.ai"
+        ],
+        "domain_keyword": [
+          "openai"
+        ],
+        "outbound": "exit-us"
+      },
+      {
+        "_comment": "Streaming: route through HK exit (or whichever region you prefer)",
+        "domain_suffix": [
+          "netflix.com",
+          "netflix.net",
+          "nflxvideo.net",
+          "nflxso.net",
+          "nflximg.net",
+          "nflximg.com",
+          "nflxext.com"
+        ],
+        "outbound": "exit-hk"
+      }
+    ],
+    "final": "auto-fallback"
+  }
+}
